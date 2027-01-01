@@ -2,7 +2,7 @@
 
 Tempat sampah yang membuka dan menutup secara otomatis menggunakan sensor ultrasonik HC-SR04, motor servo, dan mikrokontroler ESP32.
 
-![Prototipe Smart Trashcan](skema.jpeg)
+![Prototipe Smart Trashcan](images/prototipe.jpg)
 
 ## 📑 Daftar Isi
 
@@ -94,6 +94,45 @@ ECHO ──[ 1 kΩ ]──┬── GPIO 18
 ```
 
 Tegangan pada GPIO 18 = 5 V × 2 / (1 + 2) ≈ **3,3 V**
+
+
+
+### 📏 Cara Kerja Sensor HC-SR04
+
+Sensor HC-SR04 bekerja seperti kelelawar, yaitu mengukur jarak dari pantulan suara.
+
+1. ESP32 mengirim pulsa 10 µs ke pin **TRIG**.
+2. Sensor memancarkan gelombang ultrasonik 40 kHz.
+3. Gelombang mengenai objek, lalu memantul kembali.
+4. Pin **ECHO** bernilai HIGH selama waktu tempuh gelombang pergi dan pulang.
+
+```
+           ── gelombang dikirim ──▶
+[HC-SR04]                            [Objek]
+           ◀── gelombang pantul ───
+```
+
+**Rumus**
+
+Kecepatan suara di udara sekitar 343 m/s atau **0,0343 cm/µs**.
+
+```
+Jarak (cm) = (waktu (µs) × 0,0343) / 2
+```
+
+Hasilnya **dibagi 2** karena waktu yang terukur mencakup perjalanan pergi dan pulang, sedangkan yang dicari hanya jarak ke objek.
+
+**Contoh perhitungan**
+
+Jika pin ECHO bernilai HIGH selama **1160 µs**:
+
+```
+Jarak = (1160 × 0,0343) / 2
+      = 39,788 / 2
+      ≈ 19,9 cm
+```
+
+Karena 19,9 cm kurang dari batas deteksi 20 cm, servo akan **membuka** tutup tempat sampah.
 
 ## 🧪 Uji Coba
 
