@@ -2,7 +2,7 @@
 
 Tempat sampah yang membuka dan menutup secara otomatis menggunakan sensor ultrasonik HC-SR04, motor servo, dan mikrokontroler ESP32.
 
-![Prototipe Smart Trashcan](images/prototipe.jpg)
+![Prototipe Smart Trashcan](skema.jpeg)
 
 ## 📑 Daftar Isi
 
